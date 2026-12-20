@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8f2ec">
+<title>Thư giãn mắt & Ngủ ngon</title>
+<style>
+:root{--ink:#243a34;--muted:#60766d;--green:#426f5b;--pale:#e8f2ec;--card:#fff;--line:#dce9e1}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(160deg,#edf6f0,#f8f5ee);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:48px 20px 30px;text-align:center;background:radial-gradient(circle at top,#d7eadc,transparent 70%)}
+header .moon{font-size:38px} h1{margin:8px 0;font-size:clamp(28px,5vw,42px)} header p{color:var(--muted);max-width:620px;margin:8px auto}
+main{max-width:980px;margin:auto;padding:18px 16px 55px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 28px #284c3510}
+h2{margin:0 0 12px;font-size:22px} h3{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tip{background:#f3f8f4;border-radius:15px;padding:14px}
+button,select{font:inherit;border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:white;cursor:pointer}
+button.secondary{background:#e8f1eb;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,select:focus-visible{outline:3px solid #9bc6a8;outline-offset:2px}
+.timer{font-size:42px;font-weight:700;letter-spacing:1px;margin:10px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.small{font-size:14px;color:var(--muted)}
+#status{min-height:24px;color:var(--green);font-weight:600}
+footer{text-align:center;color:var(--muted);padding:0 16px 30px;font-size:13px}
+a{color:#315e49}
+</style>
+</head>
+<body>
+<header>
+<div class="moon">🌿 🌙</div>
+<h1>Thư giãn mắt & Ngủ ngon</h1>
+<p>Một góc nhỏ để mắt được nghỉ ngơi và tâm trí chậm lại. Hãy chọn một hoạt động nhẹ nhàng phù hợp với bạn.</p>
+</header>
+<main>
+<section class="card">
+<h2>👁️ Nghỉ mắt theo quy tắc 20–20–20</h2>
+<p>Cứ khoảng 20 phút nhìn màn hình, hãy nhìn một vật cách xa khoảng 6 mét trong ít nhất 20 giây. Thả lỏng vai và chớp mắt tự nhiên.</p>
+<div class="timer" id="eyeTime">00:20</div>
+<div class="row">
+<button id="eyeStart">Bắt đầu 20 giây</button>
+<button class="secondary" id="eyeReset">Đặt lại</button>
+</div>
+<p id="eyeStatus" class="small" aria-live="polite">Sẵn sàng nghỉ mắt?</p>
+</section>
+
+<section class="card">
+<h2>🍃 Những cách nghỉ mắt nhẹ nhàng</h2>
+<div class="grid">
+<div class="tip"><h3>Chớp mắt tự nhiên</h3><p>Rời mắt khỏi màn hình, chớp mắt nhẹ nhàng vài lần để mắt được làm ẩm.</p></div>
+<div class="tip"><h3>Nhìn xa</h3><p>Nhìn ra cửa sổ hoặc một vật ở xa. Không cố nhìn căng hay nheo mắt.</p></div>
+<div class="tip"><h3>Thả lỏng</h3><p>Hạ vai, thả lỏng hàm và điều chỉnh màn hình ở khoảng cách thoải mái.</p></div>
+</div>
+<p class="small">Nếu mắt đau, đỏ, nhìn mờ hoặc khó chịu kéo dài, hãy nói với người lớn đáng tin cậy và hỏi ý kiến chuyên gia y tế.</p>
+</section>
+
+<section class="card">
+<h2>🎵 Âm thanh thư giãn</h2>
+<p>Phát âm thanh nền êm dịu ngay trên trang. Âm thanh được tạo tại thiết bị, không cần tải tệp nhạc.</p>
+<div class="row">
+<button id="playSound">▶ Phát âm thanh êm dịu</button>
+<button class="secondary" id="stopSound">■ Dừng</button>
+<label class="small" for="volume">Âm lượng</label>
+<input id="volume" type="range" min="0" max="0.25" step="0.01" value="0.07">
+</div>
+<p id="audioStatus" class="small" aria-live="polite">Âm thanh chỉ phát khi bạn nhấn nút.</p>
+<p class="small">Bạn cũng có thể mở <a href="https://www.youtube.com/results?search_query=nhac+piano+thu+gian+khong+loi" target="_blank" rel="noopener">nhạc piano thư giãn</a> hoặc <a href="https://www.youtube.com/results?search_query=tieng+mua+roi+ngu+ngon" target="_blank" rel="noopener">tiếng mưa rơi</a> trên YouTube.</p>
+</section>
+
+<section class="card">
+<h2>🌙 Hẹn giờ thư giãn</h2>
+<p>Chọn thời lượng để trang nhắc bạn khi hết giờ. Hãy giảm độ sáng màn hình và đặt thiết bị xuống khi buồn ngủ.</p>
+<div class="row">
+<select id="sleepMinutes" aria-label="Thời lượng hẹn giờ">
+<option value="10">10 phút</option><option value="20">20 phút</option><option value="30" selected>30 phút</option><option value="45">45 phút</option><option value="60">60 phút</option>
+</select>
+<button id="sleepStart">Bắt đầu hẹn giờ</button>
+<button class="secondary" id="sleepStop">Hủy</button>
+</div>
+<p id="sleepStatus" class="small" aria-live="polite">Chưa bật hẹn giờ.</p>
+</section>
+</main>
+<footer>Chăm sóc mắt bằng những khoảng nghỉ đều đặn. Chúc bạn có một buổi tối bình yên. ✨</footer>
+<script>
+let eyeInterval=null, eyeLeft=20;
+const eyeTime=document.getElementById('eyeTime'), eyeStatus=document.getElementById('eyeStatus');
+function showEye(){eyeTime.textContent='00:'+String(eyeLeft).padStart(2,'0')}
+document.getElementById('eyeStart').onclick=()=>{
+ if(eyeInterval) return;
+ eyeStatus.textContent='Hãy nhìn một vật ở xa và thả lỏng mắt.';
+ eyeInterval=setInterval(()=>{eyeLeft--;showEye();if(eyeLeft<=0){clearInterval(eyeInterval);eyeInterval=null;eyeStatus.textContent='Hết 20 giây — bạn có thể tiếp tục công việc.';eyeLeft=20;showEye()}},1000);
+};
+document.getElementById('eyeReset').onclick=()=>{clearInterval(eyeInterval);eyeInterval=null;eyeLeft=20;showEye();eyeStatus.textContent='Đã đặt lại.'};
+
+let audioCtx=null, master=null, oscillators=[];
+function stopAudio(){
+ if(audioCtx){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];audioCtx.close();audioCtx=null;master=null;}
+ document.getElementById('audioStatus').textContent='Đã dừng âm thanh.';
+}
+document.getElementById('playSound').onclick=async()=>{
+ if(audioCtx) stopAudio();
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){document.getElementById('audioStatus').textContent='Trình duyệt này chưa hỗ trợ phát âm thanh.';return;}
+ audioCtx=new AC(); master=audioCtx.createGain(); master.gain.value=Number(document.getElementById('volume').value); master.connect(audioCtx.destination);
+ [174.61,220,261.63].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[0.42,0.22,0.12][i];o.connect(g);g.connect(master);o.start();oscillators.push(o)});
+ document.getElementById('audioStatus').textContent='Đang phát âm thanh nền nhẹ. Bạn có thể giảm âm lượng hoặc dừng bất cứ lúc nào.';
+};
+document.getElementById('stopSound').onclick=stopAudio;
+document.getElementById('volume').oninput=e=>{if(master)master.gain.value=Number(e.target.value)};
+
+let sleepTimer=null;
+document.getElementById('sleepStart').onclick=()=>{
+ clearTimeout(sleepTimer);
+ const mins=Number(document.getElementById('sleepMinutes').value);
+ document.getElementById('sleepStatus').textContent=`Đã đặt hẹn giờ ${mins} phút.`;
+ sleepTimer=setTimeout(()=>{stopAudio();document.getElementById('sleepStatus').textContent='Đã hết giờ thư giãn.';},mins*60000);
+};
+document.getElementById('sleepStop').onclick=()=>{clearTimeout(sleepTimer);sleepTimer=null;document.getElementById('sleepStatus').textContent='Đã hủy hẹn giờ.'};
+</script>
+</body>
+</html>
